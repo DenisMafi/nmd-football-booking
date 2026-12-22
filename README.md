@@ -1,34 +1,59 @@
-# NMD Football Booking
+# NMD Football Booking ⚽
 
-Web app for booking football fields in Oradea, like Mero but for sports venues. Team project for Inginerie Software II (team NMD: Denis Todoran, Daniel Niculcea, Alexia Molnar).
+Aplicație de rezervare a terenurilor de fotbal din Oradea — „un fel de Mero, dar pentru terenuri”.
+Proiect pentru **Inginerie Software II – Proiect**, echipa **NMD**:
 
-## Tech stack
+| Membru | Parte | Folder |
+|---|---|---|
+| Denis Todoran | Backend (ASP.NET Core) | `backend/` |
+| Daniel Niculcea | Frontend (React) | `frontend/` |
+| Alexia Molnar | Baza de date (PostgreSQL) | `database/` |
 
-- Backend: ASP.NET Core Web API (C#), Entity Framework Core
-- Database: PostgreSQL
-- Frontend: React (Vite)
-- CI: GitHub Actions
+## Ce face versiunea de demo
 
-## Repository structure
+1. **Lista terenurilor** din Oradea, cu căutare și numărul de ore libere azi.
+2. **Pagina terenului**: alegi ziua (7 zile înainte), durata (1 oră / 1,5 ore) și ora de început.
+3. **Rezervarea**: ora devine imediat ocupată.
+4. **Fără rezervări duble**: dacă doi jucători încearcă aceeași oră, al doilea e refuzat —
+   regula e pusă direct în baza de date (constrângerea `no_double_booking`).
+5. **Rezervările mele**: lista rezervărilor, cu anulare.
 
-- `backend/` - ASP.NET Core Web API and tests
-- `frontend/` - React app
+Ce **nu** e încă în demo (e planificat în Jira): conturi și login, partea de proprietar,
+filtre avansate, emailuri, recenzii.
 
-## Run locally
+## Tehnologii
 
-Requirements: .NET SDK 8+, Node.js 20+, Docker (for PostgreSQL).
+- **Backend:** C# / ASP.NET Core 8 Web API, Npgsql
+- **Frontend:** React 18 + Vite
+- **Baza de date:** PostgreSQL 16
 
-1. Start PostgreSQL:
+```
+Browser (React, port 5173)  →  API ASP.NET Core (port 5080)  →  PostgreSQL (port 5432)
+```
+
+## Cum pornești aplicația
+
+Ai nevoie de: **PostgreSQL 16**, **.NET 8 SDK** (vine cu Visual Studio 2022) și **Node.js 20+**.
+
+1. **Baza de date** — urmează pașii din [`database/README.md`](database/README.md).
+2. **Backend** — vezi [`backend/README.md`](backend/README.md):
+   ```bash
+   cd backend/NmdBooking.Api
+   dotnet run
    ```
-   docker run --name nmd-db -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:16
+   Pornește pe http://localhost:5080 (pagina Swagger cu toate endpoint-urile: http://localhost:5080/swagger).
+3. **Frontend** — vezi [`frontend/README.md`](frontend/README.md):
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
    ```
-2. Backend: `cd backend`, then `dotnet run`
-3. Frontend: `cd frontend`, then `npm install` and `npm run dev`
+   Deschide http://localhost:5173.
 
-These steps will be updated once the backend and frontend projects are generated.
+Scenariul de prezentare e în [`DEMO.md`](DEMO.md).
 
 ## Workflow
 
-- Tickets live in Jira (project "Inginerie Software II - Proiect", label NMD)
-- One branch per ticket, e.g. `feature/SCRUM-195-free-slots`
-- Pull request into `main` with at least one review from a teammate
+- Tichetele sunt în Jira (proiectul „Inginerie Software II – Proiect”, label NMD)
+- O ramură per tichet, ex. `feature/SCRUM-195-free-slots`
+- Pull request în `main`, cu cel puțin un review de la un coleg
